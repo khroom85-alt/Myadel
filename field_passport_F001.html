@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Паспорт поля BLS-MYD-М01-F001</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap');
+
+  :root {
+    --soil:     #3D2B1F;
+    --soil-mid: #6B4C35;
+    --leaf:     #4A7C59;
+    --leaf-light: #6FA882;
+    --sky:      #C8DFF0;
+    --cream:    #F7F3EE;
+    --paper:    #FEFCFA;
+    --border:   #D5C9BC;
+    --text:     #2A1F15;
+    --muted:    #7A6655;
+    --accent:   #A0522D;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--soil);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-inner {
+    display: flex;
+    align-items: stretch;
+    min-height: 140px;
+  }
+  .header-stripe {
+    width: 8px;
+    background: var(--leaf);
+    flex-shrink: 0;
+  }
+  .header-content {
+    padding: 28px 32px;
+    flex: 1;
+  }
+  .header-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--leaf-light);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .header-title {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: #fff;
+    line-height: 1.1;
+  }
+  .header-sub {
+    margin-top: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+  }
+  .header-meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 24px 32px;
+    gap: 10px;
+  }
+  .badge {
+    background: var(--leaf);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+  }
+  .area-big {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 40px;
+    font-weight: 500;
+    color: white;
+    line-height: 1;
+  }
+  .area-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: right;
+  }
+
+  /* MAIN GRID */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  /* SECTION CARD */
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .card-header {
+    background: var(--soil-mid);
+    color: white;
+    padding: 10px 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .card-body {
+    padding: 20px;
+  }
+
+  /* INFO GRID */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .info-cell {
+    background: var(--paper);
+    padding: 14px 18px;
+  }
+  .info-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .info-value {
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .info-value.mono {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .info-cell.wide {
+    grid-column: 1 / -1;
+  }
+
+  /* TABLE */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .data-table th {
+    background: var(--cream);
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+  }
+  .data-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--text);
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:nth-child(even) td { background: var(--cream); }
+
+  /* SOIL METER */
+  .soil-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .soil-row:last-child { border-bottom: none; }
+  .soil-name {
+    width: 200px;
+    font-size: 13px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .soil-value {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+    width: 80px;
+    flex-shrink: 0;
+  }
+  .soil-bar-bg {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .soil-bar {
+    height: 100%;
+    background: var(--leaf);
+    border-radius: 3px;
+  }
+  .soil-unit {
+    font-size: 11px;
+    color: var(--muted);
+    width: 50px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* PHOTOS */
+  .photos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .photo-item {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .photo-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .photo-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(39,22,12,0.72);
+    color: white;
+    font-size: 10px;
+    padding: 5px 8px;
+    letter-spacing: 0.05em;
+  }
+
+  /* LOCATION PILL */
+  .location-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: var(--soil-mid);
+    font-weight: 500;
+  }
+  .location-pill svg { flex-shrink: 0; }
+
+  /* HISTORY TABLE empty rows */
+  .empty-td { color: #ccc !important; font-style: italic; font-size: 11px; }
+
+  /* FOOTER */
+  .footer {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .footer-info {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .footer-info strong {
+    color: var(--text);
+    font-weight: 600;
+    display: block;
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+  .divider {
+    height: 3px;
+    background: linear-gradient(90deg, var(--soil) 0%, var(--leaf) 60%, transparent 100%);
+    margin-bottom: 4px;
+  }
+
+  @media (max-width: 600px) {
+    .header-inner { flex-direction: column; }
+    .header-meta { align-items: flex-start; padding: 0 32px 24px; }
+    .info-grid { grid-template-columns: 1fr; }
+    .photos-grid { grid-template-columns: 1fr; }
+    .header-title { font-size: 20px; }
+    .area-big { font-size: 32px; }
+    .soil-name { width: 130px; }
+    .footer { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-stripe"></div>
+    <div class="header-content">
+      <div class="header-eyebrow">Паспорт сельскохозяйственного поля · Мядельский район</div>
+      <div class="header-title">BLS-MYD-М01-F001</div>
+      <div class="header-sub">ЗАО «БЕЛАСЕПТИКА» · Массив М01 · Въезд G1</div>
+    </div>
+    <div class="header-meta">
+      <div class="badge">Актуально</div>
+      <div class="area-big">28,9</div>
+      <div class="area-label">гектар</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ОБЩАЯ ИНФОРМАЦИЯ -->
+  <div class="card">
+    <div class="card-header">Общая информация</div>
+    <div class="info-grid">
+      <div class="info-cell">
+        <div class="info-label">Наименование поля</div>
+        <div class="info-value mono">BLS-MYD-М01-F001</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-label">Площадь</div>
+        <div class="info-value">28,9 га <span style="font-size:11px;color:var(--muted)">(ориентировочно)</span></div>
+      </div>
+      <div class="info-cell">
+        <div class="info-label">Местоположение</div>
+        <div class="info-value">
+          <span class="location-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            д. Шимки
+          </span>
+        </div>
+      </div>
+      <div class="info-cell">
+        <div class="info-label">Владелец</div>
+        <div class="info-value">ЗАО «БЕЛАСЕПТИКА»</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-label">Кадастровый номер</div>
+        <div class="info-value mono">624083100001000058</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-label">Дата составления</div>
+        <div class="info-value">19 июня 2026</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-label">Рельеф</div>
+        <div class="info-value">Спокойный</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-label">Контур поля</div>
+        <div class="info-value">Замкнутый (ирригационные каналы, дорога)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- АГРОХИМИЯ ПОЧВЫ -->
+  <div class="card">
+    <div class="card-header">Агрохимическая характеристика почвы</div>
+    <div class="card-body">
+
+      <div class="info-grid" style="margin-bottom:18px; border:1px solid var(--border);">
+        <div class="info-cell">
+          <div class="info-label">Тип почвы</div>
+          <div class="info-value">Лёгкий суглинок, связнопесчаный</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-label">Мощность плодородного слоя</div>
+          <div class="info-value">24 см</div>
+        </div>
+      </div>
+
+      <div class="soil-row">
+        <div class="soil-name">Кислотность (pH)</div>
+        <div class="soil-value">6,19–6,41</div>
+        <div class="soil-bar-bg"><div class="soil-bar" style="width:64%"></div></div>
+        <div class="soil-unit">pH</div>
+      </div>
+      <div class="soil-row">
+        <div class="soil-name">Гумус</div>
+        <div class="soil-value">3,57</div>
+        <div class="soil-bar-bg"><div class="soil-bar" style="width:71%"></div></div>
+        <div class="soil-unit">%</div>
+      </div>
+      <div class="soil-row">
+        <div class="soil-name">Фосфор (P₂O₅)</div>
+        <div class="soil-value">140</div>
+        <div class="soil-bar-bg"><div class="soil-bar" style="width:56%"></div></div>
+        <div class="soil-unit">мг/кг</div>
+      </div>
+      <div class="soil-row">
+        <div class="soil-name">Калий (K₂O)</div>
+        <div class="soil-value">190</div>
+        <div class="soil-bar-bg"><div class="soil-bar" style="width:76%"></div></div>
+        <div class="soil-unit">мг/кг</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ИСТОРИЯ ИСПОЛЬЗОВАНИЯ -->
+  <div class="card">
+    <div class="card-header">История использования поля</div>
+    <div class="card-body" style="padding:0; overflow-x:auto;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Год</th>
+            <th>Культура</th>
+            <th>Сорт</th>
+            <th>Урожайность</th>
+            <th>Предшественник</th>
+            <th>Удобрения, кг/га</th>
+            <th>Обработка почвы</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>2025</strong></td>
+            <td>Валериана</td>
+            <td class="empty-td">—</td>
+            <td>План 2027</td>
+            <td>Редька, горчица</td>
+            <td class="empty-td">—</td>
+            <td class="empty-td">—</td>
+          </tr>
+          <tr>
+            <td colspan="7" style="color:var(--border);font-size:11px;text-align:center;padding:18px;">
+              Данные за последующие годы будут добавлены
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ФОТОГРАФИИ -->
+  <div class="card">
+    <div class="card-header">Фотоматериалы поля</div>
+    <div class="card-body">
+      <div class="photos-grid">
+        <div class="photo-item">
+          <img src="1000014008.jpg" alt="Теплица поля">
+          <div class="photo-label">Теплица / рассадник</div>
+        </div>
+        <div class="photo-item">
+          <img src="1000014009.jpg" alt="Вид поля с дрона">
+          <div class="photo-label">Вид поля · всходы</div>
+        </div>
+        <div class="photo-item">
+          <img src="1000014012.jpg" alt="Фитосанитарное состояние">
+          <div class="photo-label">Фитосанитарное состояние</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ФИТОСАНИТАРНОЕ СОСТОЯНИЕ -->
+  <div class="card">
+    <div class="card-header">Фитосанитарное состояние</div>
+    <div class="card-body" style="padding:0; overflow-x:auto;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Дата обследования</th>
+            <th>Тип засоренности</th>
+            <th>Балл засоренности</th>
+            <th>Преобладающие сорняки</th>
+            <th>Вредители</th>
+            <th>Болезни</th>
+            <th>Меры борьбы</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="7" style="color:#bbb;font-size:11px;text-align:center;padding:20px;">
+              Данные обследований будут добавлены
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- АГРОХИМИЧЕСКИЕ МЕРОПРИЯТИЯ -->
+  <div class="card">
+    <div class="card-header">Агрохимические мероприятия текущего года</div>
+    <div class="card-body" style="padding:0; overflow-x:auto;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Дата</th>
+            <th>Мероприятие</th>
+            <th>Техника</th>
+            <th>Норма расхода</th>
+            <th>Расход ГСМ, л/га</th>
+            <th>Качество</th>
+            <th>Ответственный</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="7" style="color:#bbb;font-size:11px;text-align:center;padding:20px;">
+              Мероприятия будут добавлены по мере проведения
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div>
+    <div class="divider"></div>
+    <div class="footer-info">
+      <strong>ЗАО «БЕЛАСЕПТИКА»</strong>
+      Паспорт поля · BLS-MYD-М01-F001<br>
+      Составлен: 19.06.2026 · Мядельский район
+    </div>
+  </div>
+  <div class="footer-info" style="text-align:right;">
+    Массив М01 · Въезд G1<br>
+    Площадь: 28,9 га
+  </div>
+</div>
+
+</body>
+</html>
